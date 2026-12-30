@@ -10,14 +10,13 @@ import {
 } from 'lucide-react';
 import { CLINIC, MAPS_DIRECTIONS_URL } from '../data/clinic';
 import { useLanguage } from '../i18n/useLanguage';
-import { LANGUAGE_OPTIONS } from '../i18n/types';
 
 interface HeroProps {
   onOpenBooking: (preset?: { condition?: string; visitType?: 'in-clinic' | 'home-visit' }) => void;
 }
 
 export function Hero({ onOpenBooking }: HeroProps) {
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
 
   return (
     <section id="top" className="hero-backdrop relative overflow-x-clip border-b border-hairline">
@@ -26,34 +25,10 @@ export function Hero({ onOpenBooking }: HeroProps) {
           {/* Left Editorial Column */}
           <div className="min-w-0 lg:col-span-7">
             <div className="mb-5 flex flex-wrap items-center gap-2.5">
-              <div
-                className="inline-flex flex-wrap items-center gap-1 rounded-full border border-hairline bg-surface px-2.5 py-1 text-[11px] font-medium text-ink"
-                role="group"
-                aria-label={t.header.languageSwitcherLabel}
-              >
-                <Globe className="mx-1 h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                {LANGUAGE_OPTIONS.map((option, idx) => (
-                  <span key={option.code} className="inline-flex items-center">
-                    <button
-                      type="button"
-                      onClick={() => setLang(option.code)}
-                      aria-pressed={lang === option.code}
-                      className={`cursor-pointer rounded-full px-1.5 py-0.5 transition-colors ${
-                        lang === option.code
-                          ? 'bg-accent-soft font-semibold text-accent-dark'
-                          : 'text-body hover:text-accent'
-                      }`}
-                    >
-                      {option.nativeLabel}
-                    </button>
-                    {idx < LANGUAGE_OPTIONS.length - 1 && (
-                      <span className="px-0.5 text-hairline-strong" aria-hidden="true">
-                        ·
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 font-mono-data text-[11px] font-medium text-ink">
+                <Globe className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                {CLINIC.practitioner.languages.join(' · ')}
+              </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-tint px-3 py-1 font-mono-data text-[11px] font-medium text-body">
                 {t.hero.category}
               </span>

@@ -129,10 +129,6 @@ export function Header({ onOpenBooking }: HeaderProps) {
                 </button>
               </div>
 
-              <div className="border-b border-hairline/80 bg-canvas/55 px-5 py-3.5">
-                <LanguageSwitcher variant="full" />
-              </div>
-
               <nav aria-label={t.header.mobileNavAria} className="px-5 pt-2">
                 <ul className="divide-y divide-hairline/75">
                   {navLinks.map((link) => (
@@ -183,9 +179,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
     <>
       <header
         className={`sticky top-0 z-40 w-full border-b transition-colors duration-200 ${
-          scrolled
-            ? 'border-hairline bg-surface shadow-xs'
-            : 'border-hairline/75 bg-canvas'
+          scrolled ? 'border-hairline bg-surface shadow-xs' : 'border-hairline/75 bg-canvas'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
@@ -222,7 +216,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
           </nav>
 
           <div className="hidden shrink-0 items-center gap-2 lg:flex">
-            <LanguageSwitcher variant="compact" />
+            <LanguageSwitcher variant="inline" />
             <a
               href={CLINIC.contacts.primaryTel}
               className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-hairline bg-surface px-3 py-2 font-mono-data text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent xl:inline-flex"
@@ -240,8 +234,8 @@ export function Header({ onOpenBooking }: HeaderProps) {
             </button>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
-            <LanguageSwitcher variant="compact" />
+          <div className="flex shrink-0 items-center gap-2 lg:hidden">
+            <LanguageSwitcher variant="dropdown" />
             <button
               type="button"
               onClick={() => onOpenBooking()}
