@@ -403,7 +403,7 @@ export const CLINIC = {
     copyrightHolder: 'Shanti Physiotherapy Centre',
   },
   urls: {
-    canonicalSite: 'https://ankajroy.github.io/shanti-physiotherapy-raniganj/',
+    canonicalSite: 'https://ankajroy.github.io/shanti-physio/',
     mapsQuery:
       'Shanti Physiotherapy Centre, Ground Floor, D.G. Complex, 30 NSB Road, Near Ghosh Pharmacy, Opposite Marwari Hospital, Kumar Bazar, Raniganj, West Bengal 713347, India',
   },

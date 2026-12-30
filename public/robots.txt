@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ankajroy.github.io/shanti-physiotherapy-raniganj/sitemap.xml
+Sitemap: https://ankajroy.github.io/shanti-physio/sitemap.xml

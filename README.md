@@ -2,8 +2,8 @@
 
 Production website for **Shanti Physiotherapy Centre** (Raniganj, West Bengal), led by **Ranjeet Kumar, DPT (Dhakuria, Kolkata)**, practicing since 2006.
 
-- **Live V1 Demo:** https://ankajroy.github.io/shanti-physiotherapy-raniganj/
-- **Repository:** https://github.com/AnkajRoy/shanti-physiotherapy-raniganj
+- **Live V1 Demo:** https://ankajroy.github.io/shanti-physio/
+- **Repository:** https://github.com/AnkajRoy/shanti-physio
 - **Stack:** React 19 · TypeScript · Vite · Tailwind CSS v4 · Lucide React
 
 ## Local Development
@@ -64,7 +64,7 @@ Deployment is automated via [`.github/workflows/deploy.yml`](.github/workflows/d
 `vite.config.ts` uses:
 
 ```ts
-base: process.env.VITE_BASE_PATH ?? '/shanti-physiotherapy-raniganj/',
+base: process.env.VITE_BASE_PATH ?? '/shanti-physio/',
 ```
 
 ## Switching to a Custom Domain (`shantiphysio.in`)
