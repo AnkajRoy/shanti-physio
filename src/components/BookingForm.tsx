@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type FormEvent } from 'react';
+import { useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import {
   Building2,
   CheckCircle2,
@@ -31,6 +31,7 @@ export function BookingForm({
   compact = false,
 }: BookingFormProps) {
   const uid = useId();
+  const confirmationRef = useRef<HTMLDivElement>(null);
   const [visitType, setVisitType] = useState<VisitType>(initialVisitType);
   const [patientName, setPatientName] = useState('');
   const [mobileNumber, setMobileNumber] = useState('');
@@ -79,6 +80,9 @@ export function BookingForm({
     setErrors({});
     const submitted = submitBookingV1(request);
     setSubmission(submitted);
+    requestAnimationFrame(() => {
+      confirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
   }
 
   function handleReset() {
@@ -132,7 +136,7 @@ export function BookingForm({
 
       {/* Name & Mobile */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label htmlFor={`${uid}-name`} className="mb-1.5 block text-sm font-medium text-ink">
             Patient Name <span className="text-accent">*</span>
           </label>
@@ -148,7 +152,7 @@ export function BookingForm({
               setSubmission(null);
             }}
             aria-invalid={Boolean(errors.patientName)}
-            className="w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-surface"
+            className="min-h-[44px] w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-surface sm:text-sm"
           />
           {errors.patientName && (
             <p className="mt-1 text-xs font-medium text-[#A33A2E]" role="alert">
@@ -157,7 +161,7 @@ export function BookingForm({
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor={`${uid}-mobile`} className="mb-1.5 block text-sm font-medium text-ink">
             Mobile Number <span className="text-accent">*</span>
           </label>
@@ -174,7 +178,7 @@ export function BookingForm({
               setSubmission(null);
             }}
             aria-invalid={Boolean(errors.mobileNumber)}
-            className="w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 font-mono-data text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-surface"
+            className="min-h-[44px] w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 font-mono-data text-base text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-surface sm:text-sm"
           />
           {errors.mobileNumber && (
             <p className="mt-1 text-xs font-medium text-[#A33A2E]" role="alert">
@@ -186,7 +190,7 @@ export function BookingForm({
 
       {/* Preferred Language & Condition */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label htmlFor={`${uid}-language`} className="mb-1.5 block text-sm font-medium text-ink">
             Preferred Language
           </label>
@@ -197,7 +201,7 @@ export function BookingForm({
               setPreferredLanguage(e.target.value as ConsultationLanguage);
               setSubmission(null);
             }}
-            className="w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-accent focus:bg-surface"
+            className="min-h-[44px] w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-base text-ink transition-colors focus:border-accent focus:bg-surface sm:text-sm"
           >
             {CLINIC.practitioner.languages.map((lang) => (
               <option key={lang} value={lang}>
@@ -207,7 +211,7 @@ export function BookingForm({
           </select>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor={`${uid}-condition`} className="mb-1.5 block text-sm font-medium text-ink">
             Condition / Treatment <span className="text-accent">*</span>
           </label>
@@ -222,7 +226,7 @@ export function BookingForm({
               setSubmission(null);
             }}
             aria-invalid={Boolean(errors.conditionOrTreatment)}
-            className="w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-accent focus:bg-surface"
+            className="min-h-[44px] w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-base text-ink transition-colors focus:border-accent focus:bg-surface sm:text-sm"
           >
             <optgroup label="Conditions & Programs">
               {ALL_CONDITIONS_FLAT.map((item) => (
@@ -252,7 +256,7 @@ export function BookingForm({
 
       {/* Date & Time Window */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label htmlFor={`${uid}-date`} className="mb-1.5 block text-sm font-medium text-ink">
             Preferred Date <span className="text-accent">*</span>
           </label>
@@ -269,7 +273,7 @@ export function BookingForm({
               setSubmission(null);
             }}
             aria-invalid={Boolean(errors.preferredDate)}
-            className="w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 font-mono-data text-sm text-ink transition-colors focus:border-accent focus:bg-surface"
+            className="min-h-[44px] w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 font-mono-data text-base text-ink transition-colors focus:border-accent focus:bg-surface sm:text-sm"
           />
           {errors.preferredDate && (
             <p className="mt-1 text-xs font-medium text-[#A33A2E]" role="alert">
@@ -278,7 +282,7 @@ export function BookingForm({
           )}
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label htmlFor={`${uid}-window`} className="mb-1.5 block text-sm font-medium text-ink">
             Preferred Time Window <span className="text-accent">*</span>
           </label>
@@ -291,7 +295,7 @@ export function BookingForm({
               setSubmission(null);
             }}
             aria-invalid={Boolean(errors.timeWindow)}
-            className="w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-accent focus:bg-surface"
+            className="min-h-[44px] w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-base text-ink transition-colors focus:border-accent focus:bg-surface sm:text-sm"
           >
             {availableWindows.map((w) => (
               <option key={w.id} value={w.label}>
@@ -308,7 +312,7 @@ export function BookingForm({
       </div>
 
       {/* Optional Notes */}
-      <div>
+      <div className="min-w-0">
         <label htmlFor={`${uid}-notes`} className="mb-1.5 block text-sm font-medium text-ink">
           Brief Note <span className="text-xs font-normal text-muted">(optional)</span>
         </label>
@@ -325,7 +329,7 @@ export function BookingForm({
             setNotes(e.target.value);
             setSubmission(null);
           }}
-          className="w-full resize-none rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-surface"
+          className="w-full resize-none rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-surface sm:text-sm"
         />
       </div>
 
@@ -362,6 +366,7 @@ export function BookingForm({
         </div>
       ) : (
         <div
+          ref={confirmationRef}
           className="rounded-2xl border border-accent/35 bg-accent-soft/80 p-5"
           role="status"
           aria-live="polite"

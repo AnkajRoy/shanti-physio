@@ -128,7 +128,18 @@ export function ConditionsSection({ onSelectCondition }: ConditionsSectionProps)
                           }
                           className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-hairline bg-canvas px-4 py-3 text-left text-sm font-medium text-ink transition-all hover:border-accent hover:bg-accent-soft/50"
                         >
-                          <span className="min-w-0 leading-snug">{item}</span>
+                          <span className="min-w-0 leading-snug">
+                            {isHomeVisit ? (
+                              <>
+                                Available across Raniganj{' '}
+                                <span className="font-mono-data text-xs text-muted whitespace-nowrap">
+                                  ({CLINIC.hours.homeVisits})
+                                </span>
+                              </>
+                            ) : (
+                              item
+                            )}
+                          </span>
                           <span className="inline-flex shrink-0 items-center gap-1 font-mono-data text-[11px] font-medium text-accent opacity-80 transition-opacity group-hover:opacity-100">
                             Book
                             <ArrowRight

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Calendar, Globe, GraduationCap, MessageCircle, Phone } from 'lucide-react';
 import { CLINIC } from '../data/clinic';
 
@@ -14,6 +15,7 @@ function withBasePath(path: string): string {
 
 export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps) {
   const { practitioner, contacts } = CLINIC;
+  const [webpFailed, setWebpFailed] = useState(false);
 
   const portraitWebp = withBasePath(practitioner.imagePath);
   const portraitJpg = withBasePath(practitioner.imageFallbackPath);
@@ -32,7 +34,7 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
               <div className="w-full max-w-[272px] overflow-hidden rounded-2xl border-[3px] border-tint bg-tint shadow-[0_18px_40px_-18px_rgba(0,0,0,0.48)] sm:max-w-[290px]">
                 <div className="aspect-[4/5] w-full overflow-hidden">
                   <picture>
-                    <source srcSet={portraitWebp} type="image/webp" />
+                    {!webpFailed && <source srcSet={portraitWebp} type="image/webp" />}
                     <img
                       src={portraitJpg}
                       alt="Ranjeet Kumar, DPT — Physiotherapist at Shanti Physiotherapy Centre, Raniganj"
@@ -40,6 +42,9 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
                       height={1000}
                       loading="lazy"
                       decoding="async"
+                      onError={() => {
+                        if (!webpFailed) setWebpFailed(true);
+                      }}
                       className="h-full w-full object-cover object-top"
                     />
                   </picture>

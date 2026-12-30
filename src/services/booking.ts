@@ -107,6 +107,8 @@ export function validateBooking(request: BookingRequest): BookingValidationResul
 
   if (!request.preferredDate) {
     errors.preferredDate = 'Please select a preferred date.';
+  } else if (request.preferredDate < getTodayIsoDate()) {
+    errors.preferredDate = 'Please choose today or an upcoming date.';
   }
 
   if (!request.timeWindow) {

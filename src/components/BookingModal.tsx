@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { CLINIC } from '../data/clinic';
+import { useScrollLock } from '../hooks/useScrollLock';
 import type { VisitType } from '../services/booking';
 import { BookingForm } from './BookingForm';
 
@@ -18,37 +20,39 @@ export function BookingModal({
   onClose,
 }: BookingModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useScrollLock(open);
 
   useEffect(() => {
     if (!open) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     closeButtonRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      previousFocusRef.current?.focus();
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-ink/55 p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-modal-title"
       onClick={onClose}
     >
       <div
-        className="max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-hairline bg-surface shadow-2xl sm:max-w-2xl sm:rounded-3xl"
+        className="max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-3xl border border-hairline bg-surface shadow-2xl sm:max-w-2xl sm:rounded-3xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-hairline bg-surface/95 px-6 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-hairline bg-surface px-6 py-4">
           <div>
             <p className="font-mono-data text-[11px] uppercase tracking-[0.12em] text-accent">
               {CLINIC.name}
@@ -65,13 +69,13 @@ export function BookingModal({
             type="button"
             onClick={onClose}
             aria-label="Close booking dialog"
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-hairline bg-canvas text-ink transition-colors hover:bg-tint"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-hairline bg-canvas text-ink transition-colors hover:bg-tint"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-6">
+        <div className="pb-safe-mobile px-5 py-5 sm:p-6">
           <BookingForm
             key={`${initialVisitType ?? 'in-clinic'}-${initialCondition ?? 'default'}`}
             initialCondition={initialCondition}
@@ -80,6 +84,7 @@ export function BookingModal({
           />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

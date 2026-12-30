@@ -5,7 +5,7 @@ export function MobileActionBar() {
   return (
     <nav
       aria-label="Quick mobile actions"
-      className="pb-safe-mobile fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-surface/96 px-3 pt-2 shadow-[0_-8px_24px_-12px_rgba(14,41,45,0.18)] backdrop-blur-md md:hidden"
+      className="pb-safe-mobile fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-surface px-3 pt-2 shadow-[0_-8px_24px_-12px_rgba(14,41,45,0.18)] md:hidden"
     >
       <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
         <a

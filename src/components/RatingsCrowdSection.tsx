@@ -162,7 +162,11 @@ export function RatingsCrowdSection() {
               </div>
 
               {/* Weekly Visual Grid */}
-              <div className="mt-7 overflow-x-auto">
+              <div className="mt-7">
+                <p className="mb-2 font-mono-data text-[11px] text-muted sm:hidden">
+                  Swipe table horizontally to view all time windows →
+                </p>
+                <div className="overflow-x-auto overscroll-x-contain">
                 <table className="w-full min-w-[460px] border-separate border-spacing-y-2 text-left">
                   <thead>
                     <tr className="font-mono-data text-[11px] uppercase tracking-[0.08em] text-muted">
@@ -194,6 +198,7 @@ export function RatingsCrowdSection() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-hairline pt-4 text-xs text-muted">
