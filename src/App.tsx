@@ -13,9 +13,11 @@ import { PolicyModal, type PolicyKey } from './components/PolicyModal';
 import { PractitionerSection } from './components/PractitionerSection';
 import { RatingsCrowdSection } from './components/RatingsCrowdSection';
 import { TrustStrip } from './components/TrustStrip';
+import { useLanguage } from './i18n/useLanguage';
 import type { VisitType } from './services/booking';
 
 export function App() {
+  const { t } = useLanguage();
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [presetCondition, setPresetCondition] = useState<string | undefined>(undefined);
   const [presetVisitType, setPresetVisitType] = useState<VisitType>('in-clinic');
@@ -50,7 +52,7 @@ export function App() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
-        Skip to main content
+        {t.header.skipToContent}
       </a>
 
       <Header onOpenBooking={openBooking} />

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Home, Stethoscope } from 'lucide-react';
 import { CLINIC, type ConditionCategory } from '../data/clinic';
+import { useLanguage } from '../i18n/useLanguage';
 
 interface ConditionsSectionProps {
   onSelectCondition: (condition: string, visitType: 'in-clinic' | 'home-visit') => void;
@@ -8,16 +9,17 @@ interface ConditionsSectionProps {
 
 type TabFilter = 'all' | ConditionCategory['id'];
 
-const FILTER_TABS: { id: TabFilter; label: string }[] = [
-  { id: 'all', label: 'All Programs' },
-  { id: 'orthopedic', label: 'Orthopedic & Spine' },
-  { id: 'surgery', label: 'Pre & Post-Surgery' },
-  { id: 'neurological', label: 'Neurological & Geriatric' },
-  { id: 'home-visits', label: 'Home Visits' },
-];
-
 export function ConditionsSection({ onSelectCondition }: ConditionsSectionProps) {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabFilter>('all');
+
+  const filterTabs: { id: TabFilter; label: string }[] = [
+    { id: 'all', label: t.conditions.tabs.all },
+    { id: 'orthopedic', label: t.conditions.tabs.orthopedic },
+    { id: 'surgery', label: t.conditions.tabs.surgery },
+    { id: 'neurological', label: t.conditions.tabs.neurological },
+    { id: 'home-visits', label: t.conditions.tabs.homeVisits },
+  ];
 
   const visibleCategories =
     activeTab === 'all'
@@ -30,25 +32,22 @@ export function ConditionsSection({ onSelectCondition }: ConditionsSectionProps)
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-accent">
-              Conditions Treated &amp; Programs
+              {t.conditions.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
-              Focused rehabilitation tailored to your stage of recovery.
+              {t.conditions.heading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted">
-              Select any condition or program below to start a pre-filled appointment request in
-              two taps.
-            </p>
+            <p className="mt-3 text-base leading-relaxed text-muted">{t.conditions.subtitle}</p>
           </div>
         </div>
 
         {/* Filter Tabs */}
         <div
           role="tablist"
-          aria-label="Filter conditions by category"
+          aria-label={t.conditions.eyebrow}
           className="mt-8 flex flex-wrap gap-2"
         >
-          {FILTER_TABS.map((tab) => {
+          {filterTabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
@@ -73,6 +72,7 @@ export function ConditionsSection({ onSelectCondition }: ConditionsSectionProps)
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {visibleCategories.map((category) => {
             const isHomeVisit = category.id === 'home-visits';
+            const localizedCat = t.conditions.categories[category.id];
             return (
               <article
                 key={category.id}
@@ -91,15 +91,17 @@ export function ConditionsSection({ onSelectCondition }: ConditionsSectionProps)
                         )}
                       </span>
                       <h3 className="font-display text-xl font-medium tracking-[-0.015em] text-ink sm:text-2xl">
-                        {category.label}
+                        {localizedCat.label}
                       </h3>
                     </div>
                     <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                      {category.description}
+                      {localizedCat.description}
                     </p>
                   </div>
                   <span className="shrink-0 rounded-full bg-tint px-2.5 py-1 font-mono-data text-xs font-medium text-ink">
-                    {isHomeVisit ? 'Raniganj' : `${category.items.length} areas`}
+                    {isHomeVisit
+                      ? t.conditions.raniganjBadge
+                      : `${category.items.length} ${t.conditions.areasLabel}`}
                   </span>
                 </div>
 
@@ -131,8 +133,8 @@ export function ConditionsSection({ onSelectCondition }: ConditionsSectionProps)
                           <span className="min-w-0 leading-snug">
                             {isHomeVisit ? (
                               <>
-                                Available across Raniganj{' '}
-                                <span className="font-mono-data text-xs text-muted whitespace-nowrap">
+                                {t.conditions.homeVisitAvailablePrefix}{' '}
+                                <span className="whitespace-nowrap font-mono-data text-xs text-muted">
                                   ({CLINIC.hours.homeVisits})
                                 </span>
                               </>
@@ -140,8 +142,8 @@ export function ConditionsSection({ onSelectCondition }: ConditionsSectionProps)
                               item
                             )}
                           </span>
-                          <span className="inline-flex shrink-0 items-center gap-1 font-mono-data text-[11px] font-medium text-accent opacity-80 transition-opacity group-hover:opacity-100">
-                            Book
+                          <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-mono-data text-[11px] font-medium text-accent opacity-85 transition-opacity group-hover:opacity-100">
+                            {t.conditions.bookShort}
                             <ArrowRight
                               className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                               aria-hidden="true"

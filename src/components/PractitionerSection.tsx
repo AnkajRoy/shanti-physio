@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Calendar, Globe, GraduationCap, MessageCircle, Phone } from 'lucide-react';
 import { CLINIC } from '../data/clinic';
+import { useLanguage } from '../i18n/useLanguage';
 
 interface PractitionerSectionProps {
   onOpenBooking: (preset?: { visitType?: 'in-clinic' | 'home-visit' }) => void;
@@ -14,6 +15,7 @@ function withBasePath(path: string): string {
 }
 
 export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps) {
+  const { t } = useLanguage();
   const { practitioner, contacts } = CLINIC;
   const [webpFailed, setWebpFailed] = useState(false);
 
@@ -51,7 +53,7 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
                 </div>
               </div>
               <p className="mt-5 font-mono-data text-[11px] uppercase tracking-[0.16em] text-[#9ED8D1]">
-                Lead Practitioner
+                {t.practitioner.leadLabel}
               </p>
               <p className="mt-1 font-display text-2xl font-medium text-white">
                 {practitioner.name}
@@ -61,8 +63,7 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
               </p>
               <div className="mt-6 w-full max-w-xs border-t border-white/15 pt-4">
                 <p className="font-mono-data text-xs text-white/80">
-                  Practicing since {practitioner.practicingSince} · {practitioner.yearsExperience}{' '}
-                  years of clinical experience
+                  {t.practitioner.experienceLine}
                 </p>
               </div>
             </div>
@@ -70,7 +71,7 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
             {/* Credentials & Direct Actions */}
             <div className="flex flex-col justify-center bg-surface p-7 sm:p-10 lg:col-span-7 lg:p-12">
               <p className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-accent">
-                Meet the Practitioner
+                {t.practitioner.eyebrow}
               </p>
               <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
                 {practitioner.name}
@@ -80,21 +81,21 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
                 {practitioner.qualification}
               </p>
 
-              <p className="mt-5 text-base leading-relaxed text-body">{practitioner.summary}</p>
+              <p className="mt-5 text-base leading-relaxed text-body">{t.practitioner.summary}</p>
 
               <div className="mt-6 grid gap-4 border-y border-hairline py-5 sm:grid-cols-2">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-                    Experience
+                    {t.practitioner.experienceHeading}
                   </p>
                   <p className="mt-1 font-mono-data text-base font-medium text-ink">
-                    Since {practitioner.practicingSince} ({practitioner.yearsExperience} years)
+                    {t.practitioner.experienceValue}
                   </p>
                 </div>
                 <div>
                   <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
                     <Globe className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                    Languages Spoken
+                    {t.practitioner.languagesHeading}
                   </p>
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     {practitioner.languages.map((lang) => (
@@ -116,7 +117,7 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
                   className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
                 >
                   <Calendar className="h-4 w-4" aria-hidden="true" />
-                  Book Consultation
+                  {t.practitioner.bookConsultation}
                 </button>
                 <a
                   href={directWhatsAppUrl}
@@ -125,7 +126,7 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
                 >
                   <MessageCircle className="h-4 w-4 text-accent" aria-hidden="true" />
-                  WhatsApp Consultation
+                  {t.practitioner.whatsappConsultation}
                 </a>
                 <a
                   href={contacts.primaryTel}

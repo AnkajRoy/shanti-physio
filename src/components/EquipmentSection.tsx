@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Activity, ArrowUpRight, Zap } from 'lucide-react';
 import { CLINIC } from '../data/clinic';
+import { useLanguage } from '../i18n/useLanguage';
 
 interface EquipmentSectionProps {
   onSelectTreatment: (treatment: string) => void;
@@ -9,6 +10,7 @@ interface EquipmentSectionProps {
 type EquipmentTab = 'electrotherapy' | 'exercise';
 
 export function EquipmentSection({ onSelectTreatment }: EquipmentSectionProps) {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<EquipmentTab>('electrotherapy');
 
   const items =
@@ -16,26 +18,28 @@ export function EquipmentSection({ onSelectTreatment }: EquipmentSectionProps) {
       ? CLINIC.modalities.electrotherapy
       : CLINIC.modalities.exerciseAndManual;
 
+  const descriptions =
+    activeTab === 'electrotherapy'
+      ? t.equipment.electrotherapyDescriptions
+      : t.equipment.exerciseDescriptions;
+
   return (
     <section id="equipment" className="section-band-white scroll-mt-20 py-16 sm:py-22">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-accent">
-              Treatments &amp; Clinic Equipment
+              {t.equipment.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
-              Complete electrotherapy, exercise, and manual care on-site.
+              {t.equipment.heading}
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted">
-              Every session is selected after direct clinical assessment. Modality descriptions are
-              general clinical overviews rather than guarantees of outcome.
-            </p>
+            <p className="mt-3 text-base leading-relaxed text-muted">{t.equipment.subtitle}</p>
           </div>
 
           <div
             role="tablist"
-            aria-label="Treatment equipment categories"
+            aria-label={t.equipment.eyebrow}
             className="inline-flex w-full flex-col rounded-2xl border border-hairline bg-canvas p-1 sm:w-auto sm:flex-row sm:rounded-full"
           >
             <button
@@ -50,7 +54,7 @@ export function EquipmentSection({ onSelectTreatment }: EquipmentSectionProps) {
               }`}
             >
               <Zap className="h-4 w-4" aria-hidden="true" />
-              Electrotherapy &amp; Modalities (10)
+              {t.equipment.tabElectrotherapy}
             </button>
             <button
               role="tab"
@@ -64,12 +68,12 @@ export function EquipmentSection({ onSelectTreatment }: EquipmentSectionProps) {
               }`}
             >
               <Activity className="h-4 w-4" aria-hidden="true" />
-              Exercise &amp; Manual Therapy (10)
+              {t.equipment.tabExercise}
             </button>
           </div>
         </div>
 
-        <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2">
+        <div className="mt-9 grid gap-4 sm:grid-cols-2">
           {items.map((item, idx) => (
             <article
               key={item.name}
@@ -77,7 +81,7 @@ export function EquipmentSection({ onSelectTreatment }: EquipmentSectionProps) {
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex min-w-0 items-center gap-3">
                     <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface font-mono-data text-xs font-medium text-accent">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
@@ -87,7 +91,7 @@ export function EquipmentSection({ onSelectTreatment }: EquipmentSectionProps) {
                   </div>
                 </div>
                 <p className="mt-3 pl-11 text-sm leading-relaxed text-muted">
-                  {item.description}
+                  {descriptions[item.name] ?? item.description}
                 </p>
               </div>
               <div className="mt-4 pl-11">
@@ -96,7 +100,7 @@ export function EquipmentSection({ onSelectTreatment }: EquipmentSectionProps) {
                   onClick={() => onSelectTreatment(item.name)}
                   className="inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-accent transition-colors hover:text-accent-dark"
                 >
-                  Enquire about this treatment
+                  {t.equipment.enquire}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -106,15 +110,14 @@ export function EquipmentSection({ onSelectTreatment }: EquipmentSectionProps) {
 
         <div className="mt-6 flex flex-col gap-2 rounded-2xl border border-hairline bg-tint/60 px-5 py-4 text-sm text-body sm:flex-row sm:items-center sm:justify-between">
           <p>
-            Standard electrotherapy sessions start at{' '}
+            {t.equipment.feeBannerPrefix}{' '}
             <span className="font-mono-data font-medium text-ink">
               {CLINIC.fees.startingAmount}
             </span>{' '}
-            for <span className="font-mono-data font-medium text-ink">{CLINIC.fees.duration}</span>.
+            {t.equipment.feeBannerFor}{' '}
+            <span className="font-mono-data font-medium text-ink">{CLINIC.fees.duration}</span>.
           </p>
-          <span className="font-mono-data text-xs text-muted">
-            All 20 modalities verified at clinic
-          </span>
+          <span className="font-mono-data text-xs text-muted">{t.equipment.verifiedBadge}</span>
         </div>
       </div>
     </section>

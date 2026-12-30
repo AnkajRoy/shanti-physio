@@ -60,6 +60,37 @@
       outline-offset: 2px;
     }
   }
+
+  /* Indic script typography: prevent matra/ligature breakage and ensure comfortable vertical rhythm */
+  html[lang="hi"],
+  html[lang="hi"] body {
+    font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[lang="bn"],
+  html[lang="bn"] body {
+    font-family: "Noto Sans Bengali", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4,
+  html[lang="hi"] .font-display {
+    font-family: "Noto Sans Devanagari", "Fraunces", Georgia, serif;
+    letter-spacing: 0 !important;
+    line-height: 1.25;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4,
+  html[lang="bn"] .font-display {
+    font-family: "Noto Sans Bengali", "Fraunces", Georgia, serif;
+    letter-spacing: 0 !important;
+    line-height: 1.28;
+  }
 }
 
 .font-display {

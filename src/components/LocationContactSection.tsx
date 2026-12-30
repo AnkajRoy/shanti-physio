@@ -9,8 +9,10 @@ import {
   Phone,
 } from 'lucide-react';
 import { CLINIC, MAPS_DIRECTIONS_URL, MAPS_EMBED_URL } from '../data/clinic';
+import { useLanguage } from '../i18n/useLanguage';
 
 export function LocationContactSection() {
+  const { t } = useLanguage();
   const [showMapEmbed, setShowMapEmbed] = useState(false);
 
   return (
@@ -18,10 +20,10 @@ export function LocationContactSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-accent">
-            Location, Hours &amp; Direct Contact
+            {t.contact.eyebrow}
           </p>
           <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
-            Opposite Marwari Hospital, Kumar Bazar, Raniganj.
+            {t.contact.heading}
           </h2>
         </div>
 
@@ -34,24 +36,26 @@ export function LocationContactSection() {
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-medium text-ink">Clinic Address</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-body">
-                    {CLINIC.address.full}
-                  </p>
+                  <h3 className="font-display text-xl font-medium text-ink">
+                    {t.contact.addressHeading}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-body">{CLINIC.address.full}</p>
                 </div>
               </div>
 
               <div className="mt-6 space-y-3 border-t border-hairline pt-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-                  Phone Numbers
+                  {t.contact.phonesHeading}
                 </p>
-                {CLINIC.contacts.phones.map((phone) => (
+                {CLINIC.contacts.phones.map((phone, idx) => (
                   <div
                     key={phone.tel}
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas px-4 py-3"
                   >
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-muted">{phone.label}</p>
+                      <p className="text-xs font-medium text-muted">
+                        {t.contact.phoneLabels[idx] ?? phone.label}
+                      </p>
                       <a
                         href={phone.tel}
                         className="mt-0.5 inline-flex items-center gap-1.5 font-mono-data text-sm font-medium text-ink transition-colors hover:text-accent"
@@ -68,7 +72,7 @@ export function LocationContactSection() {
                         className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent-dark transition-colors hover:bg-accent hover:text-white"
                       >
                         <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        WhatsApp
+                        {t.contact.whatsappBadge}
                       </a>
                     )}
                   </div>
@@ -76,7 +80,7 @@ export function LocationContactSection() {
 
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas px-4 py-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-muted">Email</p>
+                    <p className="text-xs font-medium text-muted">{t.contact.emailLabel}</p>
                     <a
                       href={CLINIC.contacts.emailHref}
                       className="mt-0.5 inline-flex items-center gap-1.5 break-all font-mono-data text-sm font-medium text-ink transition-colors hover:text-accent"
@@ -96,7 +100,7 @@ export function LocationContactSection() {
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
               >
-                Open in Google Maps
+                {t.contact.openMaps}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <button
@@ -105,7 +109,7 @@ export function LocationContactSection() {
                 className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-hairline-strong bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 <MapIcon className="h-4 w-4 text-accent" aria-hidden="true" />
-                {showMapEmbed ? 'Hide Map View' : 'Show Map View'}
+                {showMapEmbed ? t.contact.hideMap : t.contact.showMap}
               </button>
             </div>
           </div>
@@ -117,43 +121,43 @@ export function LocationContactSection() {
                 <Clock className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="font-display text-xl font-medium text-ink">Operating Hours</h3>
-                <p className="mt-1 text-sm text-muted">
-                  Please call ahead to confirm your appointment slot.
-                </p>
+                <h3 className="font-display text-xl font-medium text-ink">
+                  {t.contact.hoursHeading}
+                </h3>
+                <p className="mt-1 text-sm text-muted">{t.contact.hoursSub}</p>
               </div>
             </div>
 
             <dl className="mt-6 divide-y divide-hairline rounded-2xl border border-hairline bg-canvas px-4">
               <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
-                <dt className="text-sm font-medium text-ink">Standard Clinic Hours</dt>
+                <dt className="text-sm font-medium text-ink">{t.contact.standardHoursLabel}</dt>
                 <dd className="text-right">
                   <span className="block font-mono-data text-sm font-medium text-ink">
                     {CLINIC.hours.clinic}
                   </span>
-                  <span className="text-xs text-muted">{CLINIC.hours.clinicDays}</span>
+                  <span className="text-xs text-muted">{t.contact.clinicDays}</span>
                 </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
-                <dt className="text-sm font-medium text-ink">Dedicated Senior Hours</dt>
+                <dt className="text-sm font-medium text-ink">{t.contact.seniorHoursLabel}</dt>
                 <dd className="font-mono-data text-sm font-medium text-accent-dark">
                   {CLINIC.hours.seniorHours}
                 </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
-                <dt className="text-sm font-medium text-ink">Home Visit Availability</dt>
+                <dt className="text-sm font-medium text-ink">{t.contact.homeVisitHoursLabel}</dt>
                 <dd className="text-right">
                   <span className="block font-mono-data text-sm font-medium text-ink">
                     {CLINIC.hours.homeVisits}
                   </span>
-                  <span className="text-xs text-muted">{CLINIC.hours.homeVisitsArea}</span>
+                  <span className="text-xs text-muted">{t.contact.homeVisitArea}</span>
                 </dd>
               </div>
             </dl>
 
             <p className="mt-4 rounded-xl border border-amber/25 bg-amber-soft/60 px-4 py-3 text-xs leading-relaxed text-body">
-              <strong className="font-semibold text-ink">Directory note:</strong>{' '}
-              {CLINIC.hours.directoryNote}
+              <strong className="font-semibold text-ink">{t.contact.directoryNoteLabel}</strong>{' '}
+              {t.contact.directoryNote}
             </p>
 
             <div className="mt-5 flex-1">
@@ -183,7 +187,7 @@ export function LocationContactSection() {
                     className="mt-4 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-hairline-strong bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
                   >
                     <MapIcon className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                    Load Interactive Map
+                    {t.contact.loadMap}
                   </button>
                 </div>
               )}

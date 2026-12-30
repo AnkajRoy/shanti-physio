@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { CLINIC } from '../data/clinic';
 import { useScrollLock } from '../hooks/useScrollLock';
+import { useLanguage } from '../i18n/useLanguage';
 import type { VisitType } from '../services/booking';
 import { BookingForm } from './BookingForm';
 
@@ -19,6 +20,7 @@ export function BookingModal({
   initialVisitType,
   onClose,
 }: BookingModalProps) {
+  const { t } = useLanguage();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -61,14 +63,14 @@ export function BookingModal({
               id="booking-modal-title"
               className="mt-0.5 font-display text-2xl font-medium tracking-[-0.015em] text-ink"
             >
-              Book an Appointment
+              {t.bookingModal.title}
             </h2>
           </div>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            aria-label="Close booking dialog"
+            aria-label={t.bookingModal.closeAria}
             className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-hairline bg-canvas text-ink transition-colors hover:bg-tint"
           >
             <X className="h-4 w-4" aria-hidden="true" />

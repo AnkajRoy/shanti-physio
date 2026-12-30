@@ -1,25 +1,27 @@
 import { BadgeCheck, Clock, Star, Users } from 'lucide-react';
 import { CLINIC } from '../data/clinic';
+import { useLanguage } from '../i18n/useLanguage';
 
 type CrowdLevel = 'quieter' | 'senior' | 'peak';
 
-const CELL_STYLES: Record<CrowdLevel, { label: string; className: string }> = {
-  quieter: {
-    label: 'Quieter',
-    className: 'bg-accent-soft text-accent-dark border border-accent/20',
-  },
-  senior: {
-    label: 'Senior',
-    className: 'bg-tint text-ink border border-hairline-strong',
-  },
-  peak: {
-    label: 'Busier',
-    className: 'bg-amber-soft text-[#7B5215] border border-amber/30',
-  },
-};
-
 export function RatingsCrowdSection() {
+  const { t } = useLanguage();
   const { ratings, crowdInsights, onlinePresence, hours } = CLINIC;
+
+  const cellStyles: Record<CrowdLevel, { label: string; className: string }> = {
+    quieter: {
+      label: t.ratings.cellQuieter,
+      className: 'bg-accent-soft text-accent-dark border border-accent/20',
+    },
+    senior: {
+      label: t.ratings.cellSenior,
+      className: 'bg-tint text-ink border border-hairline-strong',
+    },
+    peak: {
+      label: t.ratings.cellPeak,
+      className: 'bg-amber-soft text-[#7B5215] border border-amber/30',
+    },
+  };
 
   return (
     <section id="hours-visit" className="section-band-white scroll-mt-20 py-16 sm:py-22">
@@ -28,10 +30,10 @@ export function RatingsCrowdSection() {
           {/* Left: Verified Ratings & Directory Presence */}
           <div className="min-w-0 lg:col-span-5">
             <p className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-accent">
-              Ratings &amp; Trust
+              {t.ratings.eyebrow}
             </p>
             <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
-              Consistently rated 5.0 by local patients.
+              {t.ratings.heading}
             </h2>
 
             <div className="editorial-surface mt-6 rounded-2xl p-6">
@@ -43,19 +45,13 @@ export function RatingsCrowdSection() {
                   </p>
                   <div className="mt-2 flex items-center gap-1" aria-label="5 out of 5 stars">
                     {[1, 2, 3, 4, 5].map((n) => (
-                      <Star
-                        key={n}
-                        className="h-4 w-4 fill-amber text-amber"
-                        aria-hidden="true"
-                      />
+                      <Star key={n} className="h-4 w-4 fill-amber text-amber" aria-hidden="true" />
                     ))}
                   </div>
                 </div>
                 <p className="text-right font-mono-data text-xs text-muted">
-                  <span className="block text-sm font-medium text-ink">
-                    {ratings.totalCount} total
-                  </span>
-                  ratings &amp; reviews
+                  <span className="block text-sm font-medium text-ink">{t.ratings.totalLabel}</span>
+                  {t.ratings.totalSub}
                 </p>
               </div>
 
@@ -64,21 +60,22 @@ export function RatingsCrowdSection() {
                   <p className="font-mono-data text-2xl font-medium text-ink">
                     {ratings.googleReviews}
                   </p>
-                  <p className="mt-0.5 text-xs font-medium text-muted">Google Reviews</p>
+                  <p className="mt-0.5 text-xs font-medium text-muted">{t.ratings.googleReviews}</p>
                 </div>
                 <div className="rounded-xl border border-hairline bg-canvas p-4">
                   <p className="font-mono-data text-2xl font-medium text-ink">
                     {ratings.justdialRatings}
                   </p>
-                  <p className="mt-0.5 text-xs font-medium text-muted">Justdial Ratings</p>
+                  <p className="mt-0.5 text-xs font-medium text-muted">
+                    {t.ratings.justdialRatings}
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Verified Online Presence Badges (no fabricated URLs) */}
             <div className="mt-5">
               <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
-                Verified Online Presence
+                {t.ratings.presenceHeading}
               </p>
               <ul className="space-y-2">
                 {onlinePresence.map((item) => (
@@ -91,14 +88,13 @@ export function RatingsCrowdSection() {
                       <span className="truncate">{item.label}</span>
                     </span>
                     <span className="shrink-0 font-mono-data text-[11px] text-muted">
-                      {item.status}
+                      {t.ratings.verifiedListing}
                     </span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Renders only if verified real quotes are later appended to src/data/clinic.ts */}
             {ratings.featuredQuotes.length > 0 && (
               <div className="mt-6 space-y-3">
                 {ratings.featuredQuotes.map((quote) => (
@@ -122,10 +118,10 @@ export function RatingsCrowdSection() {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-accent">
-                    Crowd-Timing Planner
+                    {t.ratings.plannerEyebrow}
                   </p>
                   <h3 className="mt-1 font-display text-2xl font-medium tracking-[-0.015em] text-ink sm:text-3xl">
-                    Best time to visit
+                    {t.ratings.plannerHeading}
                   </h3>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-tint px-3 py-1 font-mono-data text-xs font-medium text-ink">
@@ -137,87 +133,86 @@ export function RatingsCrowdSection() {
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-accent/20 bg-accent-soft/70 p-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.06em] text-accent-dark">
-                    Quieter Times
+                    {t.ratings.quieterHeading}
                   </p>
-                  <p className="mt-1.5 text-sm leading-snug text-ink">
-                    {crowdInsights.quieterTimes}
-                  </p>
+                  <p className="mt-1.5 text-sm leading-snug text-ink">{t.ratings.quieterText}</p>
                 </div>
                 <div className="rounded-xl border border-amber/30 bg-amber-soft/80 p-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#7B5215]">
-                    Peak Times
+                    {t.ratings.peakHeading}
                   </p>
-                  <p className="mt-1.5 text-sm leading-snug text-ink">{crowdInsights.peakTimes}</p>
+                  <p className="mt-1.5 text-sm leading-snug text-ink">{t.ratings.peakText}</p>
                 </div>
                 <div className="rounded-xl border border-hairline-strong bg-tint p-4">
                   <p className="flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.06em] text-ink">
                     <Users className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                    Senior Hours
+                    {t.ratings.seniorHeading}
                   </p>
                   <p className="mt-1.5 font-mono-data text-sm font-medium text-ink">
                     {crowdInsights.seniorWindow}
                   </p>
-                  <p className="mt-0.5 text-xs text-muted">Dedicated daily window</p>
+                  <p className="mt-0.5 text-xs text-muted">{t.ratings.seniorSub}</p>
                 </div>
               </div>
 
               {/* Weekly Visual Grid */}
               <div className="mt-7">
                 <p className="mb-2 font-mono-data text-[11px] text-muted sm:hidden">
-                  Swipe table horizontally to view all time windows →
+                  {t.ratings.swipeHint}
                 </p>
                 <div className="overflow-x-auto overscroll-x-contain">
-                <table className="w-full min-w-[460px] border-separate border-spacing-y-2 text-left">
-                  <thead>
-                    <tr className="font-mono-data text-[11px] uppercase tracking-[0.08em] text-muted">
-                      <th className="pb-1 pr-3 font-medium">Day</th>
-                      <th className="pb-1 px-1.5 font-medium">Morning (08:30–11:00)</th>
-                      <th className="pb-1 px-1.5 font-medium">Senior / Midday (11:00–05:00)</th>
-                      <th className="pb-1 pl-1.5 font-medium">Evening (05:00–06:30)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {crowdInsights.weeklySchedule.map((row) => (
-                      <tr key={row.day}>
-                        <td className="py-0.5 pr-3 font-mono-data text-xs font-medium text-ink">
-                          {row.day}
-                        </td>
-                        {(['morning', 'midday', 'evening'] as const).map((slot) => {
-                          const style = CELL_STYLES[row[slot]];
-                          return (
-                            <td key={slot} className="px-1.5 py-0.5 first:pl-0 last:pr-0">
-                              <span
-                                className={`block rounded-lg px-2.5 py-2 text-center font-mono-data text-[11px] font-medium ${style.className}`}
-                              >
-                                {style.label}
-                              </span>
-                            </td>
-                          );
-                        })}
+                  <table className="w-full min-w-[460px] border-separate border-spacing-y-2 text-left">
+                    <thead>
+                      <tr className="font-mono-data text-[11px] uppercase tracking-[0.08em] text-muted">
+                        <th className="pb-1 pr-3 font-medium">{t.ratings.tableDay}</th>
+                        <th className="pb-1 px-1.5 font-medium">{t.ratings.tableMorning}</th>
+                        <th className="pb-1 px-1.5 font-medium">{t.ratings.tableMidday}</th>
+                        <th className="pb-1 pl-1.5 font-medium">{t.ratings.tableEvening}</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {crowdInsights.weeklySchedule.map((row) => (
+                        <tr key={row.day}>
+                          <td className="py-0.5 pr-3 font-mono-data text-xs font-medium text-ink">
+                            {row.day}
+                          </td>
+                          {(['morning', 'midday', 'evening'] as const).map((slot) => {
+                            const style = cellStyles[row[slot]];
+                            return (
+                              <td key={slot} className="px-1.5 py-0.5 first:pl-0 last:pr-0">
+                                <span
+                                  className={`block rounded-lg px-2.5 py-2 text-center font-mono-data text-[11px] font-medium ${style.className}`}
+                                >
+                                  {style.label}
+                                </span>
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
 
               <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-hairline pt-4 text-xs text-muted">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
-                  Quieter (lower wait)
+                  {t.ratings.legendQuieter}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-ink/40" aria-hidden="true" />
-                  Dedicated senior window
+                  {t.ratings.legendSenior}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded-full bg-amber" aria-hidden="true" />
-                  Typically busier
+                  {t.ratings.legendPeak}
                 </span>
               </div>
 
               <p className="mt-4 text-xs leading-relaxed text-muted">
-                <strong className="font-semibold text-body">Note:</strong> {hours.directoryNote}
+                <strong className="font-semibold text-body">{t.ratings.noteLabel}</strong>{' '}
+                {t.ratings.directoryNote}
               </p>
             </div>
           </div>

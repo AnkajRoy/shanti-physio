@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { CLINIC, MAPS_DIRECTIONS_URL } from '../data/clinic';
+import { useLanguage } from '../i18n/useLanguage';
 import { BrandMark } from './BrandMark';
 import type { PolicyKey } from './PolicyModal';
 
@@ -8,6 +9,8 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenPolicy }: FooterProps) {
+  const { t } = useLanguage();
+
   return (
     <footer className="footer-bottom-clearance border-t border-hairline bg-ink text-[#D8E5E3]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -24,49 +27,47 @@ export function Footer({ onOpenPolicy }: FooterProps) {
               </div>
             </div>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#BFD1CE]">
-              Led by {CLINIC.practitioner.name}, {CLINIC.practitioner.qualification}, practicing
-              since {CLINIC.practitioner.practicingSince}. Serving Raniganj with in-clinic care and
-              home visits.
+              {t.footer.summary}
             </p>
             <p className="mt-3 font-mono-data text-xs text-[#9ED8D1]">
-              Languages: {CLINIC.practitioner.languages.join(' · ')}
+              {t.footer.languagesPrefix} {CLINIC.practitioner.languages.join(' · ')}
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="md:col-span-3">
             <h3 className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-[#9ED8D1]">
-              Explore
+              {t.footer.exploreHeading}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <a href="#conditions" className="transition-colors hover:text-white">
-                  Conditions Treated
+                  {t.footer.links.conditions}
                 </a>
               </li>
               <li>
                 <a href="#equipment" className="transition-colors hover:text-white">
-                  Treatments &amp; Equipment
+                  {t.footer.links.equipment}
                 </a>
               </li>
               <li>
                 <a href="#practitioner" className="transition-colors hover:text-white">
-                  Meet Ranjeet Kumar
+                  {t.footer.links.practitioner}
                 </a>
               </li>
               <li>
                 <a href="#hours-visit" className="transition-colors hover:text-white">
-                  Ratings &amp; Best Times
+                  {t.footer.links.ratings}
                 </a>
               </li>
               <li>
                 <a href="#fees" className="transition-colors hover:text-white">
-                  Fees &amp; Accessibility
+                  {t.footer.links.fees}
                 </a>
               </li>
               <li>
                 <a href="#book" className="transition-colors hover:text-white">
-                  Book Appointment
+                  {t.footer.links.book}
                 </a>
               </li>
             </ul>
@@ -75,7 +76,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
           {/* Contact */}
           <div className="md:col-span-4">
             <h3 className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-[#9ED8D1]">
-              Contact &amp; Directions
+              {t.footer.contactHeading}
             </h3>
             <div className="mt-4 space-y-2.5 text-sm">
               <p className="leading-relaxed text-[#BFD1CE]">{CLINIC.address.full}</p>
@@ -99,7 +100,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-[#9ED8D1] transition-colors hover:text-white"
               >
-                Google Maps Directions
+                {t.footer.mapsDirections}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
@@ -108,10 +109,10 @@ export function Footer({ onOpenPolicy }: FooterProps) {
 
         {/* Legal & Compliance Row */}
         <div className="mt-10 border-t border-white/15 pt-6">
-          <p className="text-xs leading-relaxed text-[#A8BFBC]">{CLINIC.legal.disclaimer}</p>
+          <p className="text-xs leading-relaxed text-[#A8BFBC]">{t.footer.disclaimer}</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono-data text-xs text-[#9AB3B0]">
-              © 2026 {CLINIC.legal.copyrightHolder}. All rights reserved.
+              © 2026 {CLINIC.legal.copyrightHolder}. {t.footer.rights}
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-[#BFD1CE]">
               <button
@@ -119,21 +120,21 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                 onClick={() => onOpenPolicy('privacy')}
                 className="cursor-pointer transition-colors hover:text-white"
               >
-                Privacy Policy
+                {t.footer.privacy}
               </button>
               <button
                 type="button"
                 onClick={() => onOpenPolicy('terms')}
                 className="cursor-pointer transition-colors hover:text-white"
               >
-                Terms &amp; Conditions
+                {t.footer.terms}
               </button>
               <button
                 type="button"
                 onClick={() => onOpenPolicy('cancellation')}
                 className="cursor-pointer transition-colors hover:text-white"
               >
-                Appointment &amp; Cancellation Policy
+                {t.footer.cancellation}
               </button>
             </div>
           </div>
