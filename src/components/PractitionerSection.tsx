@@ -5,8 +5,18 @@ interface PractitionerSectionProps {
   onOpenBooking: (preset?: { visitType?: 'in-clinic' | 'home-visit' }) => void;
 }
 
+function withBasePath(path: string): string {
+  const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  return `${base}${path.replace(/^\/+/, '')}`;
+}
+
 export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps) {
   const { practitioner, contacts } = CLINIC;
+
+  const portraitWebp = withBasePath(practitioner.imagePath);
+  const portraitJpg = withBasePath(practitioner.imageFallbackPath);
 
   const directWhatsAppUrl = `${contacts.whatsappBaseUrl}?text=${encodeURIComponent(
     `Hello ${practitioner.name} (${CLINIC.name}), I would like to enquire about a physiotherapy consultation.`,
@@ -17,38 +27,34 @@ export function PractitionerSection({ onOpenBooking }: PractitionerSectionProps)
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="editorial-panel overflow-hidden rounded-3xl">
           <div className="grid items-stretch lg:grid-cols-12">
-            {/* Editorial Monogram / Photo Slot */}
-            <div className="relative flex flex-col items-center justify-center bg-ink px-8 py-12 text-center text-white lg:col-span-5 lg:py-16">
-              {practitioner.photoPath ? (
-                <img
-                  src={practitioner.photoPath}
-                  alt={`${practitioner.name}, ${practitioner.qualification}`}
-                  className="h-64 w-64 rounded-2xl object-cover shadow-lg sm:h-72 sm:w-72"
-                />
-              ) : (
-                <div className="flex flex-col items-center">
-                  <div
-                    className="flex h-44 w-44 items-center justify-center rounded-full border border-white/20 bg-white/6 shadow-inner sm:h-52 sm:w-52"
-                    aria-label={`${practitioner.name} editorial monogram`}
-                  >
-                    <div className="flex h-36 w-36 items-center justify-center rounded-full border border-[#6CC4BA]/35 bg-[#0E292D] sm:h-42 sm:w-42">
-                      <span className="font-display text-5xl font-medium tracking-[0.04em] text-[#F7FAF9] sm:text-6xl">
-                        {practitioner.initials}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="mt-6 font-mono-data text-[11px] uppercase tracking-[0.16em] text-[#9ED8D1]">
-                    Lead Practitioner
-                  </p>
-                  <p className="mt-1 font-display text-2xl font-medium text-white">
-                    {practitioner.name}
-                  </p>
-                  <p className="mt-1 font-mono-data text-xs text-white/75">
-                    {practitioner.qualification}
-                  </p>
+            {/* Verified Practitioner Portrait */}
+            <div className="relative flex flex-col items-center justify-center bg-ink px-8 py-10 text-center text-white lg:col-span-5 lg:py-14">
+              <div className="w-full max-w-[272px] overflow-hidden rounded-2xl border-[3px] border-tint bg-tint shadow-[0_18px_40px_-18px_rgba(0,0,0,0.48)] sm:max-w-[290px]">
+                <div className="aspect-[4/5] w-full overflow-hidden">
+                  <picture>
+                    <source srcSet={portraitWebp} type="image/webp" />
+                    <img
+                      src={portraitJpg}
+                      alt="Ranjeet Kumar, DPT — Physiotherapist at Shanti Physiotherapy Centre, Raniganj"
+                      width={800}
+                      height={1000}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </picture>
                 </div>
-              )}
-              <div className="mt-8 w-full max-w-xs border-t border-white/15 pt-5">
+              </div>
+              <p className="mt-5 font-mono-data text-[11px] uppercase tracking-[0.16em] text-[#9ED8D1]">
+                Lead Practitioner
+              </p>
+              <p className="mt-1 font-display text-2xl font-medium text-white">
+                {practitioner.name}
+              </p>
+              <p className="mt-1 font-mono-data text-xs text-white/80">
+                {practitioner.qualification}
+              </p>
+              <div className="mt-6 w-full max-w-xs border-t border-white/15 pt-4">
                 <p className="font-mono-data text-xs text-white/80">
                   Practicing since {practitioner.practicingSince} · {practitioner.yearsExperience}{' '}
                   years of clinical experience

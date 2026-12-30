@@ -46,12 +46,8 @@ export const CLINIC = {
     practicingSince: 2006,
     yearsExperience: 20,
     languages: ['Hindi', 'English', 'Bengali'] as const,
-    /**
-     * Set to `${import.meta.env.BASE_URL}images/ranjeet-kumar.jpg` once a real
-     * verified headshot is placed at `public/images/ranjeet-kumar.jpg`.
-     * Left null intentionally to display the refined editorial monogram slot.
-     */
-    photoPath: null as string | null,
+    imagePath: '/images/ranjeet-kumar.webp',
+    imageFallbackPath: '/images/ranjeet-kumar.jpg',
     summary:
       'Leading Shanti Physiotherapy Centre since 2006, Ranjeet Kumar provides focused one-on-one rehabilitation care for orthopedic pain, post-surgical recovery, neurological mobility, and senior fitness in Raniganj.',
   },
