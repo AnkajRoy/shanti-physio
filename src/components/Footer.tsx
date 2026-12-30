@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { CLINIC, MAPS_DIRECTIONS_URL } from '../data/clinic';
 import { useLanguage } from '../i18n/useLanguage';
 import { BrandMark } from './BrandMark';
@@ -39,40 +39,44 @@ export function Footer({ onOpenPolicy }: FooterProps) {
             <h3 className="font-mono-data text-[11px] uppercase tracking-[0.14em] text-[#9ED8D1]">
               {t.footer.exploreHeading}
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 grid grid-cols-2 items-start gap-x-5 gap-y-3 text-sm md:grid-cols-1 md:gap-y-2.5">
               <li>
-                <a href="#conditions" className="transition-colors hover:text-white">
+                <a href="#conditions" className="leading-snug transition-colors hover:text-white">
                   {t.footer.links.conditions}
                 </a>
               </li>
               <li>
-                <a href="#equipment" className="transition-colors hover:text-white">
+                <a href="#equipment" className="leading-snug transition-colors hover:text-white">
                   {t.footer.links.equipment}
                 </a>
               </li>
               <li>
-                <a href="#practitioner" className="transition-colors hover:text-white">
+                <a href="#practitioner" className="leading-snug transition-colors hover:text-white">
                   {t.footer.links.practitioner}
                 </a>
               </li>
               <li>
-                <a href="#gallery" className="transition-colors hover:text-white">
+                <a href="#gallery" className="leading-snug transition-colors hover:text-white">
                   {t.footer.links.gallery}
                 </a>
               </li>
               <li>
-                <a href="#hours-visit" className="transition-colors hover:text-white">
+                <a href="#hours-visit" className="leading-snug transition-colors hover:text-white">
                   {t.footer.links.ratings}
                 </a>
               </li>
               <li>
-                <a href="#fees" className="transition-colors hover:text-white">
+                <a href="#fees" className="leading-snug transition-colors hover:text-white">
                   {t.footer.links.fees}
                 </a>
               </li>
-              <li>
-                <a href="#book" className="transition-colors hover:text-white">
+              <li className="col-span-2 pt-1 md:col-span-1 md:pt-0">
+                <a
+                  href="#book"
+                  className="inline-flex items-center gap-1.5 font-medium leading-snug text-[#9ED8D1] transition-colors hover:text-white"
+                >
                   {t.footer.links.book}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </li>
             </ul>
