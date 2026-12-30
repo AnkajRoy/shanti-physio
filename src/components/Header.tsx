@@ -22,6 +22,7 @@ export function Header({ onOpenBooking }: HeaderProps) {
     { label: t.header.nav.conditions, href: '#conditions' },
     { label: t.header.nav.equipment, href: '#equipment' },
     { label: t.header.nav.practitioner, href: '#practitioner' },
+    { label: t.header.nav.gallery, href: '#gallery' },
     { label: t.header.nav.hoursVisit, href: '#hours-visit' },
     { label: t.header.nav.contact, href: '#contact' },
   ];
@@ -203,12 +204,12 @@ export function Header({ onOpenBooking }: HeaderProps) {
             </div>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-5 xl:gap-6 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center gap-3.5 xl:gap-5 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="whitespace-nowrap text-sm font-medium text-body transition-colors hover:text-accent"
+                className="whitespace-nowrap text-[13px] font-medium text-body transition-colors hover:text-accent xl:text-sm"
               >
                 {link.label}
               </a>

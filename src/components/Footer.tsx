@@ -56,6 +56,11 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="#gallery" className="transition-colors hover:text-white">
+                  {t.footer.links.gallery}
+                </a>
+              </li>
+              <li>
                 <a href="#hours-visit" className="transition-colors hover:text-white">
                   {t.footer.links.ratings}
                 </a>

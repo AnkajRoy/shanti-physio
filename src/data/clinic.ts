@@ -35,6 +35,27 @@ export interface FeaturedQuote {
   date?: string;
 }
 
+export type GalleryCategory = 'clinic' | 'rehab' | 'electrotherapy';
+
+export type GalleryItemId =
+  | 'clinic-reception'
+  | 'swiss-ball-ranjeet'
+  | 'mid-thoracic-stretch'
+  | 'wax-bath-therapy'
+  | 'pelvic-traction'
+  | 'guided-back-extension';
+
+export interface GalleryItem {
+  id: GalleryItemId;
+  category: GalleryCategory;
+  orientation: 'portrait' | 'wide';
+  webpPath: string;
+  jpgPath: string;
+  width: number;
+  height: number;
+  relatedTreatment?: string;
+}
+
 export const CLINIC = {
   name: 'Shanti Physiotherapy Centre',
   category: 'Physiotherapy and Rehabilitation Clinic',
@@ -393,6 +414,67 @@ export const CLINIC = {
       },
     ] satisfies ModalityItem[],
   },
+  gallery: [
+    {
+      id: 'clinic-reception',
+      category: 'clinic',
+      orientation: 'portrait',
+      webpPath: '/images/gallery/clinic-reception.webp',
+      jpgPath: '/images/gallery/clinic-reception.jpg',
+      width: 720,
+      height: 900,
+    },
+    {
+      id: 'swiss-ball-ranjeet',
+      category: 'rehab',
+      orientation: 'portrait',
+      webpPath: '/images/gallery/swiss-ball-ranjeet.webp',
+      jpgPath: '/images/gallery/swiss-ball-ranjeet.jpg',
+      width: 720,
+      height: 900,
+      relatedTreatment: 'Lower Back Pain (Lumbago)',
+    },
+    {
+      id: 'mid-thoracic-stretch',
+      category: 'rehab',
+      orientation: 'portrait',
+      webpPath: '/images/gallery/mid-thoracic-stretch.webp',
+      jpgPath: '/images/gallery/mid-thoracic-stretch.jpg',
+      width: 720,
+      height: 900,
+      relatedTreatment: 'Shoulder T-Pulley',
+    },
+    {
+      id: 'wax-bath-therapy',
+      category: 'electrotherapy',
+      orientation: 'portrait',
+      webpPath: '/images/gallery/wax-bath-therapy.webp',
+      jpgPath: '/images/gallery/wax-bath-therapy.jpg',
+      width: 720,
+      height: 900,
+      relatedTreatment: 'Wax Bath Therapy',
+    },
+    {
+      id: 'pelvic-traction',
+      category: 'electrotherapy',
+      orientation: 'wide',
+      webpPath: '/images/gallery/pelvic-traction.webp',
+      jpgPath: '/images/gallery/pelvic-traction.jpg',
+      width: 1024,
+      height: 410,
+      relatedTreatment: 'Computerized Pelvic Traction',
+    },
+    {
+      id: 'guided-back-extension',
+      category: 'rehab',
+      orientation: 'wide',
+      webpPath: '/images/gallery/guided-back-extension.webp',
+      jpgPath: '/images/gallery/guided-back-extension.jpg',
+      width: 1024,
+      height: 410,
+      relatedTreatment: 'Prolapsed Intervertebral Disc (PIVD / Slip Disc)',
+    },
+  ] satisfies GalleryItem[],
   legal: {
     disclaimer:
       'Information on this website is provided for general informational purposes only and does not constitute medical advice, diagnosis, or a guarantee of treatment outcome. Clinical advice and personalized physiotherapy plans require an in-person or direct consultation.',

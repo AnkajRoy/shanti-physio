@@ -1,8 +1,16 @@
+import type { GalleryItemId } from '../data/clinic';
 import type { AppLanguage } from './types';
 
 export interface PolicySectionCopy {
   heading: string;
   body: string;
+}
+
+export interface GalleryItemCopy {
+  title: string;
+  caption: string;
+  alt: string;
+  tag: string;
 }
 
 export interface TranslationBundle {
@@ -13,6 +21,7 @@ export interface TranslationBundle {
       conditions: string;
       equipment: string;
       practitioner: string;
+      gallery: string;
       hoursVisit: string;
       contact: string;
     };
@@ -101,6 +110,24 @@ export interface TranslationBundle {
     languagesHeading: string;
     bookConsultation: string;
     whatsappConsultation: string;
+  };
+  gallery: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    realPhotosNote: string;
+    tabs: {
+      all: string;
+      clinic: string;
+      rehab: string;
+      electrotherapy: string;
+    };
+    viewLarger: string;
+    closeLightbox: string;
+    previousPhoto: string;
+    nextPhoto: string;
+    enquireCta: string;
+    items: Record<GalleryItemId, GalleryItemCopy>;
   };
   ratings: {
     eyebrow: string;
@@ -237,6 +264,7 @@ export interface TranslationBundle {
       conditions: string;
       equipment: string;
       practitioner: string;
+      gallery: string;
       ratings: string;
       fees: string;
       book: string;
@@ -263,6 +291,7 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
         conditions: 'Conditions',
         equipment: 'Equipment',
         practitioner: 'Practitioner',
+        gallery: 'Gallery',
         hoursVisit: 'Hours & Visit',
         contact: 'Contact',
       },
@@ -414,6 +443,68 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
       languagesHeading: 'Languages Spoken',
       bookConsultation: 'Book Consultation',
       whatsappConsultation: 'WhatsApp Consultation',
+    },
+    gallery: {
+      eyebrow: 'Clinic Gallery & Real Work',
+      heading: 'Inside Shanti Physiotherapy Centre.',
+      subtitle:
+        'Actual photographs from our ground-floor clinic in Raniganj showing guided mobility care, electrotherapy equipment, and rehabilitation sessions.',
+      realPhotosNote: 'Real clinic photos · No stock images',
+      tabs: {
+        all: 'All Photos',
+        clinic: 'Inside the Clinic',
+        rehab: 'Guided Rehab',
+        electrotherapy: 'Electrotherapy',
+      },
+      viewLarger: 'View larger photo',
+      closeLightbox: 'Close photo viewer',
+      previousPhoto: 'Previous photo',
+      nextPhoto: 'Next photo',
+      enquireCta: 'Enquire about this',
+      items: {
+        'clinic-reception': {
+          tag: 'Clinic Interior',
+          title: 'Reception Desk — D.G. Complex',
+          caption:
+            'Our ground-floor reception at 30 NSB Road, opposite Marwari Hospital, Kumar Bazar, Raniganj, with easy entry and QR payment desk.',
+          alt: 'Reception desk and wooden signage wall inside Shanti Physiotherapy Centre in Raniganj',
+        },
+        'swiss-ball-ranjeet': {
+          tag: 'Guided Rehab',
+          title: 'Swiss Ball Spinal Mobility',
+          caption:
+            'Ranjeet Kumar guiding a patient through controlled spinal extension and shoulder opening exercises on a therapy ball.',
+          alt: 'Ranjeet Kumar guiding a patient through a Swiss Ball back extension stretch at Shanti Physiotherapy Centre',
+        },
+        'mid-thoracic-stretch': {
+          tag: 'Guided Rehab',
+          title: 'Mid-Thoracic Mobility Stretch',
+          caption:
+            'Gentle guided mobility stretching for mid-back stiffness beneath the wall-mounted Shoulder T-Pulley.',
+          alt: 'Ranjeet Kumar assisting a seated mid-thoracic mobility stretch with a Shoulder T-Pulley mounted overhead',
+        },
+        'wax-bath-therapy': {
+          tag: 'Electrotherapy',
+          title: 'Wax Bath Therapy (Hand Rehab)',
+          caption:
+            'Warm paraffin wax application supporting small-joint stiffness relief, including post-fracture hand and wrist recovery.',
+          alt: 'Left hand dipped during warm paraffin Wax Bath Therapy at Shanti Physiotherapy Centre',
+        },
+        'pelvic-traction': {
+          tag: 'Electrotherapy',
+          title: 'Computerized Pelvic Traction',
+          caption:
+            'Controlled digital mechanical traction for lower-back and lumbar disc-related care plans at the clinic.',
+          alt: 'Patient resting comfortably during an in-clinic Computerized Pelvic Traction session',
+        },
+        'guided-back-extension': {
+          tag: 'Guided Rehab',
+          title: 'Assisted Back Extension Exercise',
+          caption:
+            'Supervised extension mobility work on a therapy ball as part of progressive spine rehabilitation.',
+          alt: 'Supervised assisted back extension exercise on a pink therapy ball in the clinic',
+        },
+      },
     },
     ratings: {
       eyebrow: 'Ratings & Trust',
@@ -572,6 +663,7 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
         conditions: 'Conditions Treated',
         equipment: 'Treatments & Equipment',
         practitioner: 'Meet Ranjeet Kumar',
+        gallery: 'Clinic Gallery',
         ratings: 'Ratings & Best Times',
         fees: 'Fees & Accessibility',
         book: 'Book Appointment',
@@ -662,6 +754,7 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
         conditions: 'समस्याएँ',
         equipment: 'उपकरण',
         practitioner: 'चिकित्सक',
+        gallery: 'गैलरी',
         hoursVisit: 'समय और विज़िट',
         contact: 'संपर्क',
       },
@@ -813,6 +906,68 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
       languagesHeading: 'बोली जाने वाली भाषाएँ',
       bookConsultation: 'परामर्श बुक करें',
       whatsappConsultation: 'WhatsApp पर पूछें',
+    },
+    gallery: {
+      eyebrow: 'क्लिनिक गैलरी और वास्तविक कार्य',
+      heading: 'Shanti Physiotherapy Centre की एक झलक।',
+      subtitle:
+        'रानीगंज स्थित हमारे Ground Floor क्लिनिक की वास्तविक तस्वीरें — गाइडेड एक्सरसाइज, Electrotherapy उपकरण और Rehabilitation सेशन।',
+      realPhotosNote: 'क्लिनिक की वास्तविक तस्वीरें · कोई स्टॉक फ़ोटो नहीं',
+      tabs: {
+        all: 'सभी तस्वीरें',
+        clinic: 'क्लिनिक परिसर',
+        rehab: 'Guided Rehab',
+        electrotherapy: 'Electrotherapy',
+      },
+      viewLarger: 'बड़ी तस्वीर देखें',
+      closeLightbox: 'फ़ोटो व्यूअर बंद करें',
+      previousPhoto: 'पिछली तस्वीर',
+      nextPhoto: 'अगली तस्वीर',
+      enquireCta: 'इसके बारे में पूछें',
+      items: {
+        'clinic-reception': {
+          tag: 'क्लिनिक परिसर',
+          title: 'रिसेप्शन डेस्क — D.G. Complex',
+          caption:
+            '30 NSB Road (Marwari Hospital के सामने, Kumar Bazar, रानीगंज) पर हमारा Ground Floor रिसेप्शन और QR भुगतान काउंटर।',
+          alt: 'Shanti Physiotherapy Centre रानीगंज का रिसेप्शन डेस्क और नामपट्ट',
+        },
+        'swiss-ball-ranjeet': {
+          tag: 'Guided Rehab',
+          title: 'Swiss Ball स्पाइनल मोबिलिटी',
+          caption:
+            'Ranjeet Kumar के मार्गदर्शन में थेरेपी बॉल पर पीठ और कंधे के लचीलेपन के लिए नियंत्रित एक्सटेंशन स्ट्रेच।',
+          alt: 'Ranjeet Kumar द्वारा थेरेपी बॉल पर पीठ के स्ट्रेच का मार्गदर्शन',
+        },
+        'mid-thoracic-stretch': {
+          tag: 'Guided Rehab',
+          title: 'Mid-Thoracic मोबिलिटी स्ट्रेच',
+          caption:
+            'पीठ के मध्य हिस्से की जकड़न कम करने के लिए निर्देशित स्ट्रेचिंग — ऊपर दीवार पर Shoulder T-Pulley लगा है।',
+          alt: 'Ranjeet Kumar मरीज़ को Mid-Thoracic स्ट्रेच कराते हुए, ऊपर Shoulder T-Pulley लगा है',
+        },
+        'wax-bath-therapy': {
+          tag: 'Electrotherapy',
+          title: 'Wax Bath Therapy (हाथ का रिहैब)',
+          caption:
+            'हाथ व कलाई के फ्रैक्चर के बाद छोटे जोड़ों की जकड़न में आराम के लिए गुनगुनी पैराफिन सिंकाई थेरेपी।',
+          alt: 'Shanti Physiotherapy Centre में बाएँ हाथ के लिए Wax Bath Therapy सेशन',
+        },
+        'pelvic-traction': {
+          tag: 'Electrotherapy',
+          title: 'Computerized Pelvic Traction',
+          caption:
+            'कमर के निचले हिस्से और डिस्क से जुड़ी समस्याओं में नियंत्रित डिजिटल मैकेनिकल ट्रैक्शन।',
+          alt: 'क्लिनिक में Computerized Pelvic Traction सेशन लेते हुए मरीज़',
+        },
+        'guided-back-extension': {
+          tag: 'Guided Rehab',
+          title: 'सहायता प्राप्त Back Extension व्यायाम',
+          caption:
+            'रीढ़ के पुनर्वास (Spine Rehabilitation) के दौरान थेरेपी बॉल पर निगरानी में किया गया एक्सटेंशन व्यायाम।',
+          alt: 'क्लिनिक में थेरेपी बॉल पर सहायता प्राप्त Back Extension व्यायाम',
+        },
+      },
     },
     ratings: {
       eyebrow: 'रेटिंग और भरोसा',
@@ -970,6 +1125,7 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
         conditions: 'इलाज की समस्याएँ',
         equipment: 'उपचार और उपकरण',
         practitioner: 'Ranjeet Kumar से मिलें',
+        gallery: 'क्लिनिक गैलरी',
         ratings: 'रेटिंग और समय',
         fees: 'फ़ीस और सुविधाएँ',
         book: 'अपॉइंटमेंट बुक करें',
@@ -1060,6 +1216,7 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
         conditions: 'সমস্যা',
         equipment: 'যন্ত্রপাতি',
         practitioner: 'চিকিৎসক',
+        gallery: 'গ্যালারি',
         hoursVisit: 'সময় ও ভিজিট',
         contact: 'যোগাযোগ',
       },
@@ -1211,6 +1368,68 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
       languagesHeading: 'কথোপকথনের ভাষা',
       bookConsultation: 'পরামর্শ বুক করুন',
       whatsappConsultation: 'WhatsApp-এ জিজ্ঞাসা করুন',
+    },
+    gallery: {
+      eyebrow: 'ক্লিনিক গ্যালারি ও বাস্তব কাজ',
+      heading: 'Shanti Physiotherapy Centre-এর ভেতরের ঝলক।',
+      subtitle:
+        'রানিগঞ্জের Ground Floor ক্লিনিকের আসল ছবি — গাইডেড এক্সারসাইজ, Electrotherapy যন্ত্রপাতি ও Rehabilitation সেশন।',
+      realPhotosNote: 'ক্লিনিকের আসল ছবি · কোনো স্টক ছবি নয়',
+      tabs: {
+        all: 'সব ছবি',
+        clinic: 'ক্লিনিক পরিসর',
+        rehab: 'Guided Rehab',
+        electrotherapy: 'Electrotherapy',
+      },
+      viewLarger: 'বড় করে দেখুন',
+      closeLightbox: 'ছবি বন্ধ করুন',
+      previousPhoto: 'আগের ছবি',
+      nextPhoto: 'পরের ছবি',
+      enquireCta: 'এটি সম্পর্কে জানুন',
+      items: {
+        'clinic-reception': {
+          tag: 'ক্লিনিক পরিসর',
+          title: 'রিসেপশন ডেস্ক — D.G. Complex',
+          caption:
+            '30 NSB Road (Marwari Hospital-এর বিপরীতে, Kumar Bazar, রানিগঞ্জ) ঠিকানায় আমাদের Ground Floor রিসেপশন ও QR পেমেন্ট ডেস্ক।',
+          alt: 'রানিগঞ্জের Shanti Physiotherapy Centre-এর রিসেপশন ডেস্ক ও সাইনবোর্ড',
+        },
+        'swiss-ball-ranjeet': {
+          tag: 'Guided Rehab',
+          title: 'Swiss Ball স্পাইনাল মোবিলিটি',
+          caption:
+            'Ranjeet Kumar-এর তত্ত্বাবধানে থেরাপি বলে পিঠ ও কাঁধের নমনীয়তার জন্য নিয়ন্ত্রিত এক্সটেনশন স্ট্রেচ।',
+          alt: 'Ranjeet Kumar থেরাপি বলে পিঠের স্ট্রেচিংয়ে সহায়তা করছেন',
+        },
+        'mid-thoracic-stretch': {
+          tag: 'Guided Rehab',
+          title: 'Mid-Thoracic মোবিলিটি স্ট্রেচ',
+          caption:
+            'পিঠের মাঝের অংশের শক্তভাব কমাতে নির্দেশিত স্ট্রেচিং — ওপরে দেওয়ালে Shoulder T-Pulley রয়েছে।',
+          alt: 'Ranjeet Kumar রোগীকে Mid-Thoracic স্ট্রেচে সহায়তা করছেন, ওপরে Shoulder T-Pulley রয়েছে',
+        },
+        'wax-bath-therapy': {
+          tag: 'Electrotherapy',
+          title: 'Wax Bath Therapy (হাতের রিহ্যাব)',
+          caption:
+            'হাত ও কবজির ফ্র্যাকচার-পরবর্তী ছোট জয়েন্টের শক্তভাব কমাতে হালকা গরম প্যারাফিন তাপ থেরাপি।',
+          alt: 'Shanti Physiotherapy Centre-এ বাম হাতের Wax Bath Therapy সেশন',
+        },
+        'pelvic-traction': {
+          tag: 'Electrotherapy',
+          title: 'Computerized Pelvic Traction',
+          caption:
+            'কোমরের নিচের অংশ ও ডিস্ক-জনিত সমস্যায় নিয়ন্ত্রিত ডিজিটাল মেকানিক্যাল ট্র্যাকশন সেশন।',
+          alt: 'ক্লিনিকে Computerized Pelvic Traction সেশন নিচ্ছেন একজন রোগী',
+        },
+        'guided-back-extension': {
+          tag: 'Guided Rehab',
+          title: 'সহায়তায় Back Extension ব্যায়াম',
+          caption:
+            'মেরুদণ্ডের Rehabilitation-এর অংশ হিসেবে থেরাপি বলে তত্ত্বাবধানে করা এক্সটেনশন ব্যায়াম।',
+          alt: 'ক্লিনিকে থেরাপি বলে সহায়তাপ্রাপ্ত Back Extension ব্যায়াম',
+        },
+      },
     },
     ratings: {
       eyebrow: 'রেটিং ও বিশ্বাস',
@@ -1368,6 +1587,7 @@ export const translations: Record<AppLanguage, TranslationBundle> = {
         conditions: 'চিকিৎসাকৃত সমস্যা',
         equipment: 'চিকিৎসা ও যন্ত্রপাতি',
         practitioner: 'Ranjeet Kumar-এর পরিচিতি',
+        gallery: 'ক্লিনিক গ্যালারি',
         ratings: 'রেটিং ও সময়',
         fees: 'ফি ও সুবিধা',
         book: 'অ্যাপয়েন্টমেন্ট বুক করুন',

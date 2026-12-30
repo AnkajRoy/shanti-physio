@@ -4,6 +4,7 @@ import { ConditionsSection } from './components/ConditionsSection';
 import { EquipmentSection } from './components/EquipmentSection';
 import { FeesAccessibilitySection } from './components/FeesAccessibilitySection';
 import { Footer } from './components/Footer';
+import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { InlineBookingSection } from './components/InlineBookingSection';
@@ -63,6 +64,7 @@ export function App() {
         <ConditionsSection onSelectCondition={handleSelectCondition} />
         <EquipmentSection onSelectTreatment={handleSelectTreatment} />
         <PractitionerSection onOpenBooking={openBooking} />
+        <GallerySection onSelectTreatment={handleSelectTreatment} />
         <RatingsCrowdSection />
         <FeesAccessibilitySection />
         <InlineBookingSection />
