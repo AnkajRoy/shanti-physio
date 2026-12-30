@@ -18,7 +18,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
           {/* Clinic Summary */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <BrandMark className="h-10 w-10 shrink-0" />
+              <BrandMark variant="badge" className="h-10 w-10 shrink-0" />
               <div>
                 <p className="font-display text-xl font-medium text-white">{CLINIC.name}</p>
                 <p className="font-mono-data text-[11px] uppercase tracking-[0.08em] text-[#9ED8D1]">
